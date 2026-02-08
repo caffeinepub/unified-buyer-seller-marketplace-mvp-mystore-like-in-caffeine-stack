@@ -1,0 +1,372 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 21,
+  "summary": "Build a unified ONDC-connected digital commerce platform (similar to MyStore) as a single ecosystem that includes both an ONDC-compliant Seller App and Buyer App (Marketplace), implemented as responsive web apps using the Caffeine tech stack.",
+  "architectural_notes": [
+    "Target platform: responsive mobile web + web (no native mobile apps).",
+    "Initial scope: high-level ONDC functionality only; detailed Beckn/ONDC backend protocol flows are not required at this stage.",
+    "Implementation constraint: proceed to build in Caffeine tech stack (Motoko backend + React web frontend).",
+    "Extend Product model to store MRP (list price); compute discount percentage in UI (and/or backend) from MRP and selling price.",
+    "Cart and product quantity updates must be validated against current product stock (min available) and return/display a user-friendly low-stock error when exceeded.",
+    "Stock limit UX decision: if a user action would set cart quantity above available stock, the UI/flow should automatically clamp the quantity back down to the maximum available stock (not just show an error and keep the invalid/exceeded quantity).",
+    "Order Summary totals: Total Price = sum(MRP × qty) across cart; Total Discount = sum((MRP − sellingPrice) × qty); Total Discount % computed at cart level from aggregated totals; Final Payable = Total MRP − Total Discount + Delivery Charges + Taxes (placeholder).",
+    "Delivery charge is entered by the seller per order within the Checkout/Order Summary UI (not a store-level setting).",
+    "UI/UX: Product cards in both Buyer Marketplace and Seller Console should be more compact (tighter spacing) while preserving the current layout and all existing elements/actions."
+  ],
+  "known_issues": [
+    "Seller Console > Products > Add Product fails with generic error boundary showing 'invariant failed' when tapping 'Show Error' (seller cannot add products).",
+    "Cart can exceed available stock (e.g., product stock=2 but cart quantity becomes 4); should be clamped back to max available stock automatically."
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-sign-in-and-a-basic-user-profile-model-that-supports-two-roles-buyer-and-seller-users-must-be-able-to-choose-and-later-change-their-active-role-from-the-ui",
+      "title": "Implement Internet Identity sign-in and a basic user profile model that supports two roles: Buyer and Seller. Users must be able to choose (and later change) their active role from the UI.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-responsive-app-shell-desktop-mobile-web-with-two-main-areas-buyer-marketplace-and-seller-console-with-clear-navigation-between-them-and-consistent-layout-across-pages",
+      "title": "Create a responsive app shell (desktop + mobile web) with two main areas: Buyer Marketplace and Seller Console, with clear navigation between them and consistent layout across pages.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-seller-console-implement-seller-onboarding-basic-store-profile-and-product-management-ui-create-edit-publish-unpublish-products-set-price-set-stock-add-product-images-via-url-field",
+      "title": "Seller Console: implement seller onboarding (basic store profile) and product management UI (create/edit/publish/unpublish products, set price, set stock, add product images via URL field).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-buyer-marketplace-implement-product-discovery-and-purchase-flow-including-product-listing-search-filter-basic-keyword-category-product-detail-page-cart-and-checkout-place-order-within-the-app",
+      "title": "Buyer Marketplace: implement product discovery and purchase flow including product listing, search/filter (basic keyword + category), product detail page, cart, and checkout (place order) within the app.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-orders-implement-order-history-and-order-detail-views-for-both-buyers-and-sellers-including-status-timeline-and-optional-simple-order-actions-seller-updates-status-buyer-can-cancel-before-shipment",
+      "title": "Orders: implement order history and order detail views for both buyers and sellers, including status timeline and (optional) simple order actions (seller updates status; buyer can cancel before shipment).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-input-validation-authorization-checks-and-error-handling-across-the-app-frontend-and-backend-all-user-facing-messages-must-be-in-english",
+      "title": "Add input validation, authorization checks, and error handling across the app (frontend and backend). All user-facing messages must be in English.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-establish-a-coherent-visual-theme-for-the-full-app-colors-typography-spacing-components-and-apply-it-consistently-across-landing-buyer-and-seller-experiences-do-not-use-a-blue-purple-primary-palette",
+      "title": "Establish a coherent visual theme for the full app (colors, typography, spacing, components) and apply it consistently across Landing, Buyer, and Seller experiences. Do not use a blue/purple primary palette.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-image-assets-and-render-them-in-the-ui-use-the-logo-in-the-header-auth-screens-and-use-the-illustrations-for-the-landing-page-and-empty-states-store-images-under-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend",
+      "title": "Add generated static image assets and render them in the UI: use the logo in the header/auth screens and use the illustrations for the landing page and empty states. Store images under frontend/public/assets/generated and reference them directly from the frontend.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-seller-console-add-product-route-so-it-no-longer-crashes-with-the-tanstack-router-error-boundary-invariant-failed-when-navigating-to-seller-products-new",
+      "title": "Fix the Seller Console “Add Product” route so it no longer crashes with the TanStack Router error boundary (“invariant failed”) when navigating to /seller/products/new.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-seller-create-edit-product-page-implementation-so-route-params-are-only-read-from-the-correct-route-and-do-not-require-params-when-the-page-is-used-for-product-creation-no-productid",
+      "title": "Update the seller create/edit product page implementation so route params are only read from the correct route and do not require params when the page is used for product creation (no productId).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-a-seller-can-successfully-create-a-product-end-to-end-submit-the-create-form-persist-the-new-product-and-see-it-appear-in-the-seller-products-list-after-redirect",
+      "title": "Ensure a seller can successfully create a product end-to-end: submit the create form, persist the new product, and see it appear in the seller products list after redirect.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-react-query-hooks-and-generated-backend-types-usage-so-the-frontend-can-send-receive-the-product-mrp-field-when-creating-and-updating-products",
+      "title": "Update React Query hooks and generated backend types usage so the frontend can send/receive the product MRP field when creating and updating products.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-the-seller-console-create-product-page-and-edit-product-page-add-an-mrp-input-field-and-a-read-only-discount-display-that-automatically-recalculates-whenever-price-or-mrp-changes",
+      "title": "In the Seller Console Create Product page and Edit Product page, add an MRP input field and a read-only Discount % display that automatically recalculates whenever Price or MRP changes.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-the-mrp-and-computed-discount-in-relevant-product-ui-surfaces-where-price-is-shown-at-minimum-in-the-seller-products-list-card-and-buyer-product-detail-page-when-an-mrp-is-present",
+      "title": "Display the MRP and computed discount in relevant product UI surfaces where price is shown, at minimum in the Seller Products list card and Buyer Product Detail page, when an MRP is present.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-the-buyer-marketplace-product-listing-product-cards-on-marketplace-page-add-an-add-to-cart-cart-icon-action-beside-the-existing-view-details-action-in-every-product-card-so-buyers-can-add-the-product-to-their-cart-without-opening-the-product-detail-page",
+      "title": "In the Buyer Marketplace product listing (product cards on Marketplace page), add an \"Add to Cart\" cart icon action beside the existing \"View Details\" action in every product card so buyers can add the product to their cart without opening the product detail page.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-frontend-cart-page-ui-so-identical-products-appear-in-a-single-cart-product-box-with-plus-minus-quantity-controls-and-quantities-update-immediately-after-user-actions",
+      "title": "Update frontend Cart page UI so identical products appear in a single cart product box with plus/minus quantity controls, and quantities update immediately after user actions.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-react-query-hooks-and-generated-backend-types-usage-to-support-the-new-cart-quantity-update-api-and-ensure-cart-and-checkout-pages-remain-functional-with-the-grouped-cart-model",
+      "title": "Update React Query hooks and generated backend types usage to support the new cart quantity update API, and ensure Cart and Checkout pages remain functional with the grouped cart model.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-on-the-buyer-marketplace-product-cards-marketplacepage-when-the-user-taps-the-add-to-cart-icon-and-stock-is-insufficient-including-due-to-existing-cart-quantity-show-a-clear-english-error-e-g-low-stock-not-enough-stock-available-and-do-not-claim-success",
+      "title": "On the Buyer Marketplace product cards (MarketplacePage), when the user taps the Add to Cart icon and stock is insufficient (including due to existing cart quantity), show a clear English error (e.g., \"Low stock\" / \"Not enough stock available\") and do not claim success.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-on-the-buyer-product-detail-page-prevent-users-from-setting-quantity-higher-than-available-stock-and-show-a-clear-english-error-message-when-they-attempt-to-add-more-than-stock",
+      "title": "On the Buyer Product Detail page, prevent users from setting quantity higher than available stock and show a clear English error message when they attempt to add more than stock.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-on-the-buyer-cart-page-quantity-controls-prevent-users-from-increasing-quantity-beyond-available-stock-for-that-product-and-show-a-clear-english-low-stock-error-when-they-attempt-to-exceed-stock",
+      "title": "On the Buyer Cart page quantity controls, prevent users from increasing quantity beyond available stock for that product and show a clear English low-stock error when they attempt to exceed stock.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-buyer-cart-page-ui-to-automatically-snap-any-displayed-cart-line-item-quantity-down-to-the-product-s-available-stock-when-an-overstocked-quantity-is-detected-and-persist-that-correction-via-setcartitemquantity",
+      "title": "Update the Buyer Cart page UI to automatically snap any displayed cart line item quantity down to the product's available stock when an overstocked quantity is detected, and persist that correction via setCartItemQuantity.",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-buyer-marketplace-product-cards-frontend-src-pages-buyer-marketplacepage-tsx-so-each-product-card-shows-an-add-to-cart-cart-icon-button-only-when-the-product-s-cart-quantity-is-0-when-clicked-it-adds-1-unit-to-the-cart-and-the-ui-swaps-to-inline-minus-quantity-plus-controls-same-control-style-as-cart-page-positioned-below-the-view-details-button-area-for-that-product-card",
+      "title": "Update Buyer Marketplace product cards (frontend/src/pages/buyer/MarketplacePage.tsx) so each product card shows an Add-to-Cart cart icon button only when the product’s cart quantity is 0; when clicked, it adds 1 unit to the cart and the UI swaps to inline minus/quantity/plus controls (same control style as Cart page) positioned below the “View Details” button area for that product card.",
+      "reqIds": [
+        "REQ-29"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-marketplace-product-card-quantity-controls-reflect-and-instantly-synchronize-with-the-actual-cart-state-using-existing-cart-apis-hooks-usegetcart-useaddtocart-usesetcartitemquantity-useremovefromcart-so-changes-on-a-product-card-are-immediately-visible-in-the-cart-page-and-remain-consistent-across-navigation-and-refresh",
+      "title": "Make Marketplace product-card quantity controls reflect and instantly synchronize with the actual cart state using existing cart APIs/hooks (useGetCart, useAddToCart, useSetCartItemQuantity, useRemoveFromCart) so changes on a product card are immediately visible in the Cart page and remain consistent across navigation and refresh.",
+      "reqIds": [
+        "REQ-30"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-match-cart-page-stock-limit-behavior-for-marketplace-product-card-controls-disable-the-plus-button-when-the-current-cart-quantity-for-that-product-is-at-or-above-available-stock-also-prevent-add-increase-actions-when-stock-is-insufficient-and-show-a-clear-english-error-message-using-existing-error-normalization-normalizeerror-and-toast-patterns",
+      "title": "Match Cart page stock-limit behavior for Marketplace product-card controls: disable the plus button when the current cart quantity for that product is at or above available stock; also prevent add/increase actions when stock is insufficient and show a clear English error message using existing error normalization (normalizeError) and toast patterns.",
+      "reqIds": [
+        "REQ-31"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-per-product-pending-disabled-states-on-marketplace-product-card-quantity-actions-so-rapid-taps-do-not-cause-inconsistent-ui-e-g-disable-the-relevant-controls-while-a-mutation-for-that-product-is-in-flight-without-globally-blocking-actions-for-all-other-product-cards",
+      "title": "Implement per-product pending/disabled states on Marketplace product-card quantity actions so rapid taps do not cause inconsistent UI (e.g., disable the relevant controls while a mutation for that product is in flight), without globally blocking actions for all other product cards.",
+      "reqIds": [
+        "REQ-32"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-buyer-cart-page-order-summary-card-frontend-src-pages-buyer-cartpage-tsx-to-display-aggregated-pricing-totals-in-addition-to-the-existing-total-items-and-distinct-products-matching-the-intent-of-the-uploaded-screenshot-s-order-summary-section",
+      "title": "Update the Buyer Cart page Order Summary card (frontend/src/pages/buyer/CartPage.tsx) to display aggregated pricing totals in addition to the existing “Total Items” and “Distinct Products”, matching the intent of the uploaded screenshot’s Order Summary section.",
+      "reqIds": [
+        "REQ-33"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-buyer-checkout-page-frontend-src-pages-buyer-checkoutpage-tsx-order-summary-to-include-an-editable-per-order-delivery-charge-input-seller-entered-per-order-and-a-taxes-placeholder-and-to-display-the-aggregated-totals-total-mrp-before-discount-total-discount-amount-total-discount-and-final-payable-amount",
+      "title": "Update the Buyer Checkout page (frontend/src/pages/buyer/CheckoutPage.tsx) Order Summary to include an editable per-order “Delivery charge” input (seller-entered per order) and a “Taxes” placeholder, and to display the aggregated totals: Total MRP (before discount), Total Discount (amount), Total Discount %, and Final Payable Amount.",
+      "reqIds": [
+        "REQ-34"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-buyer-marketplace-product-cards-in-frontend-src-pages-buyer-marketplacepage-tsx-to-be-more-compact-by-tightening-spacing-reduce-padding-margins-gaps-and-overall-vertical-space-while-keeping-the-existing-layout-and-all-current-elements-actions-unchanged-image-title-price-mrp-discount-where-applicable-view-details-add-to-cart-button-and-inline-quantity-controls",
+      "title": "Update Buyer Marketplace product cards in frontend/src/pages/buyer/MarketplacePage.tsx to be more compact by tightening spacing (reduce padding/margins/gaps and overall vertical space) while keeping the existing layout and all current elements/actions unchanged (image, title, price, MRP/discount where applicable, View Details, Add to Cart button, and inline quantity +/- controls).",
+      "reqIds": [
+        "REQ-36"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-seller-console-product-cards-in-frontend-src-pages-seller-productspage-tsx-to-be-more-compact-by-tightening-spacing-reduce-padding-margins-gaps-and-overall-vertical-space-while-keeping-the-existing-layout-and-all-current-elements-actions-unchanged-image-title-price-with-mrp-discount-when-present-stock-edit-button-overflow-menu-actions-and-published-draft-badge",
+      "title": "Update Seller Console product cards in frontend/src/pages/seller/ProductsPage.tsx to be more compact by tightening spacing (reduce padding/margins/gaps and overall vertical space) while keeping the existing layout and all current elements/actions unchanged (image, title, price with MRP/discount when present, stock, Edit button, overflow menu actions, and Published/Draft badge).",
+      "reqIds": [
+        "REQ-37"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Implement unified ONDC Buyer + Seller responsive web application (MyStore-like) using Caffeine tech stack",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Define and implement core backend data models and APIs for: Products, Inventory (simple stock count), Carts (per buyer), Orders, and Order Status updates. Use stable storage so data persists across upgrades.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Seller Console: Add MRP field to Add/Edit Product form and auto-calculate discount % from (MRP vs selling price). Persist MRP with product data and display computed discount in UI.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Extend the backend product data model to persist an optional MRP (Maximum Retail Price) value per product, and support creating/updating products with this MRP value.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Cart UI/behavior: group identical products into a single cart line item and provide +/- quantity controls to increase or decrease quantity for that product.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Update backend cart behavior so the cart is normalized (one line item per productId per buyer) and identical products are grouped by summing quantities.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Add a backend API to decrement/increment or set quantity for a cart line item so the frontend can implement plus/minus quantity controls safely.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Enforce stock-based quantity limits in Buyer UI (product detail + cart): prevent quantity from exceeding available stock and show a clear \"Low stock\"/insufficient quantity error when users try.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Update the backend cart add operation to enforce product stock limits against the final cart quantity (existing quantity in cart + newly added quantity) so buyers can never exceed available stock via repeated adds.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "When buyers attempt to exceed available stock in cart or add-to-cart, automatically clamp/snap the quantity back to the maximum available stock (instead of leaving an invalid quantity).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Update backend cart APIs to clamp quantities to available product stock instead of trapping when a requested cart quantity exceeds stock.",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Ensure backend getCart returns a cart that never contains quantities higher than current product stock, even if existing stored cart data is already overstocked (e.g., due to historical bugs or later stock reduction).",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Buyer Marketplace product cards: show cart icon when quantity=0; on tap add to cart and swap to inline +/- quantity controls (positioned below View Details); quantity changes instantly sync to Cart; when quantity returns to 0 revert to cart icon; disable + when stock limit reached (same as Cart page).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Checkout/Order Summary: show aggregated pricing totals (Total MRP before discount, Total Discount amount, Total Discount %, Total Payable) and include per-order seller-entered delivery charge input plus taxes placeholder",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Persist the per-order delivery charge (and the taxes placeholder value, if captured as a numeric value) in the backend order record and return it in order queries so it can be displayed consistently after placing an order.",
+      "reqIds": [
+        "REQ-35"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "Resize (make more compact via tighter spacing) product cards in both Buyer Marketplace and Seller Console, keeping the existing layout and all current elements/actions unchanged (image, title, price, MRP/discount, View Details, Add to Cart / quantity controls).",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Unified Buyer + Seller Marketplace MVP (MyStore-like) in Caffeine stack",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

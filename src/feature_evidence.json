@@ -1,0 +1,43 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-buyer-marketplace-product-cards-in-frontend-src-pages-buyer-marketplacepage-tsx-to-be-more-compact-by-tightening-spacing-reduce-padding-margins-gaps-and-overall-vertical-space-while-keeping-the-existing-layout-and-all-current-elements-actions-unchanged-image-title-price-mrp-discount-where-applicable-view-details-add-to-cart-button-and-inline-quantity-controls",
+      "featureTitle": "Update Buyer Marketplace product cards in frontend/src/pages/buyer/MarketplacePage.tsx to be more compact by tightening spacing (reduce padding/margins/gaps and overall vertical space) while keeping the existing layout and all current elements/actions unchanged (image, title, price, MRP/discount where applicable, View Details, Add to Cart button, and inline quantity +/- controls).",
+      "files": [
+        "frontend/src/pages/buyer/MarketplacePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-36"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-seller-console-product-cards-in-frontend-src-pages-seller-productspage-tsx-to-be-more-compact-by-tightening-spacing-reduce-padding-margins-gaps-and-overall-vertical-space-while-keeping-the-existing-layout-and-all-current-elements-actions-unchanged-image-title-price-with-mrp-discount-when-present-stock-edit-button-overflow-menu-actions-and-published-draft-badge",
+      "featureTitle": "Update Seller Console product cards in frontend/src/pages/seller/ProductsPage.tsx to be more compact by tightening spacing (reduce padding/margins/gaps and overall vertical space) while keeping the existing layout and all current elements/actions unchanged (image, title, price with MRP/discount when present, stock, Edit button, overflow menu actions, and Published/Draft badge).",
+      "files": [
+        "frontend/src/pages/seller/ProductsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-37"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "kind": "build_request",
+  "title": "Make Buyer and Seller product cards more compact (tighter spacing) while preserving layout and actions",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-36",
+      "text": "Update Buyer Marketplace product cards in frontend/src/pages/buyer/MarketplacePage.tsx to be more compact by tightening spacing (reduce padding/margins/gaps and overall vertical space) while keeping the existing layout and all current elements/actions unchanged (image, title, price, MRP/discount where applicable, View Details, Add to Cart button, and inline quantity +/- controls).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-6"
+        ],
+        "quotes": [
+          "The product card of both the seller console and the buyer marketplace card should be resized, here by resizing I meant more compact spacing. The overall layout of the existing element such as ( image title price MRP discount view details at two card quantity control ) should remain same",
+          "Please build it please build it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Marketplace grid view still renders the same product card structure (image area, content area, footer area) and the same actions (View Details, Add to Cart, quantity controls) as before.",
+        "Card spacing is visibly tighter: reduced CardContent top padding (currently pt-4), reduced internal mt-* spacing (e.g., around description/price/stock), and reduced CardFooter gap (currently gap-2) without removing any elements.",
+        "No behavior regressions: Add to Cart, quantity increase/decrease, disabled/pending states, and stock-limit behavior continue to work as before.",
+        "Both grid and list modes remain functional and readable on mobile and desktop, with no text/buttons overflowing the card."
+      ]
+    },
+    {
+      "id": "REQ-37",
+      "text": "Update Seller Console product cards in frontend/src/pages/seller/ProductsPage.tsx to be more compact by tightening spacing (reduce padding/margins/gaps and overall vertical space) while keeping the existing layout and all current elements/actions unchanged (image, title, price with MRP/discount when present, stock, Edit button, overflow menu actions, and Published/Draft badge).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-6"
+        ],
+        "quotes": [
+          "The product card of both the seller console and the buyer marketplace card should be resized, here by resizing I meant more compact spacing. The overall layout of the existing element such as ( image title price MRP discount view details at two card quantity control ) should remain same",
+          "Please build it please build it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Seller Products grid still renders the same product card structure and the same actions (Edit, Publish/Unpublish, Delete) as before.",
+        "Card spacing is visibly tighter: reduced CardContent top padding (currently pt-4) and reduced internal mt-* spacing (e.g., around description, price row, stock row, and action buttons) without removing any elements.",
+        "Badges (Published/Draft and discount badge) remain visible and correctly positioned; no overlap with the image or other UI.",
+        "No behavior regressions: publish/unpublish/delete flows and navigation to edit continue to work as before."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend immutable paths must not be edited: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
+    "Do not change backend APIs or data models for this request.",
+    "Do not change the product card layout structure or remove any existing elements/actions; only tighten spacing to make cards more compact.",
+    "All user-facing text must remain in English."
+  ],
+  "nonGoals": [
+    "Redesigning the product card layout (reordering elements, changing which fields are shown, or changing interactions).",
+    "Adding new product fields or new actions to the cards.",
+    "Changing cart logic, stock validation logic, or React Query hooks/APIs."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Tighten spacing for Buyer Marketplace and Seller Products product cards (compact layout)",
+  "requirements": [
+    {
+      "id": "REQ-36",
+      "summary": "Make Buyer Marketplace product cards more compact by reducing internal spacing while preserving the exact card layout and all actions.",
+      "acceptanceCriteria": [
+        "Marketplace grid view still renders the same product card structure (image area, content area, footer area) and the same actions (View Details, Add to Cart, quantity controls) as before.",
+        "Card spacing is visibly tighter: reduced CardContent top padding (currently pt-4), reduced internal mt-* spacing (e.g., around description/price/stock), and reduced CardFooter gap (currently gap-2) without removing any elements.",
+        "No behavior regressions: Add to Cart, quantity increase/decrease, disabled/pending states, and stock-limit behavior continue to work as before.",
+        "Both grid and list modes remain functional and readable on mobile and desktop, with no text/buttons overflowing the card."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/buyer/MarketplacePage.tsx",
+          "operation": "modify",
+          "description": "Tighten product card spacing only (no structural/layout changes): reduce CardContent top padding (e.g., pt-4 -> smaller), reduce vertical margins/gaps inside content (e.g., mt-3/mt-2 -> smaller), and reduce CardFooter vertical gap (e.g., gap-2 -> smaller) while keeping image/title/description/price/category/stock text and View Details + Add to Cart / CartQuantityControls unchanged. Use existing shadcn/ui Card, CardContent, CardFooter, Button, Badge as-is for styling adjustments. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-37",
+      "summary": "Make Seller Console product cards more compact by reducing internal spacing while preserving the exact card layout and all actions/badges.",
+      "acceptanceCriteria": [
+        "Seller Products grid still renders the same product card structure and the same actions (Edit, Publish/Unpublish, Delete) as before.",
+        "Card spacing is visibly tighter: reduced CardContent top padding (currently pt-4) and reduced internal mt-* spacing (e.g., around description, price row, stock row, and action buttons) without removing any elements.",
+        "Badges (Published/Draft and discount badge) remain visible and correctly positioned; no overlap with the image or other UI.",
+        "No behavior regressions: publish/unpublish/delete flows and navigation to edit continue to work as before."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/seller/ProductsPage.tsx",
+          "operation": "modify",
+          "description": "Tighten product card spacing only (no structural/layout changes): reduce CardContent top padding (e.g., pt-4 -> smaller), reduce internal mt-* spacing around description/price/stock/action row (e.g., mt-3/mt-4 -> smaller), and keep Published/Draft badge and optional discount badge positioning intact with no overlap. Continue using existing shadcn/ui Card, CardContent, Button, Badge, DropdownMenu, and AlertDialog components; only adjust Tailwind spacing classes. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

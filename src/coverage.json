@@ -1,0 +1,49 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-08T17:54:38.609Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 2,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-36",
+        "summary": "Update Buyer Marketplace product cards in frontend/src/pages/buyer/MarketplacePage.tsx to be more compact by tightening spacing (reduce padding/margins/gaps and overall vertical space) while keeping the existing layout and all current elements/actions unchanged (image, title, price, MRP/discount where applicable, View Details, Add to Cart button, and inline quantity +/- controls).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/buyer/MarketplacePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/buyer/MarketplacePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-37",
+        "summary": "Update Seller Console product cards in frontend/src/pages/seller/ProductsPage.tsx to be more compact by tightening spacing (reduce padding/margins/gaps and overall vertical space) while keeping the existing layout and all current elements/actions unchanged (image, title, price with MRP/discount when present, stock, Edit button, overflow menu actions, and Published/Draft badge).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/seller/ProductsPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/seller/ProductsPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/pages/buyer/MarketplacePage.tsx",
+    "frontend/src/pages/seller/ProductsPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
